@@ -1,0 +1,25 @@
+<mat-toolbar class="navbar">
+  <div class="nav-brand">
+    <div class="nav-logo">RM</div>
+    <span class="nav-title">RoleManager</span>
+  </div>
+
+  <span class="spacer"></span>
+
+  <div class="nav-right">
+    <div class="nav-avatar" [class.admin-avatar]="role === 'admin'">
+      {{ initials }}
+    </div>
+    <div class="nav-info">
+      <div class="nav-name">{{ username }}</div>
+      <div class="nav-role">{{ role === 'admin' ? 'Administrator' : 'General User' }}</div>
+    </div>
+    <span class="role-chip" [class.admin-chip]="role === 'admin'" [class.user-chip]="role === 'user'">
+      <mat-icon>{{ role === 'admin' ? 'shield' : 'person' }}</mat-icon>
+      {{ role | titlecase }}
+    </span>
+    <button mat-stroked-button class="logout-btn" (click)="logout()">
+      <mat-icon>logout</mat-icon> Logout
+    </button>
+  </div>
+</mat-toolbar>

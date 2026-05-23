@@ -1,0 +1,97 @@
+<app-navbar [username]="username" [role]="role"></app-navbar>
+
+<div class="dashboard-content">
+
+  <!-- Welcome -->
+  <div class="welcome-banner">
+    <div class="welcome-text">
+      <h2>👤 Welcome back, {{ username }}!</h2>
+      <p>Browse and explore user data fetched from the JSONPlaceholder API.</p>
+    </div>
+    <div class="welcome-badge user-badge">
+      <mat-icon>person</mat-icon> General User
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <mat-card class="stat-card">
+      <span class="stat-num">{{ totalUsers || '—' }}</span>
+      <span class="stat-label">Total Users</span>
+    </mat-card>
+    <mat-card class="stat-card">
+      <span class="stat-num green">{{ totalCities || '—' }}</span>
+      <span class="stat-label">Cities</span>
+    </mat-card>
+    <mat-card class="stat-card">
+      <span class="stat-num amber">Read</span>
+      <span class="stat-label">Access Level</span>
+    </mat-card>
+    <mat-card class="stat-card">
+      <span class="stat-num purple">REST API</span>
+      <span class="stat-label">Data Source</span>
+    </mat-card>
+  </div>
+
+  <!-- Table -->
+  <div class="section-header">
+    <h3>Users from JSONPlaceholder API</h3>
+    <button mat-stroked-button (click)="loadUsers()" [disabled]="loading">
+      <mat-icon>refresh</mat-icon> Refresh
+    </button>
+  </div>
+
+  <mat-card class="table-card">
+    <!-- Loader -->
+    <div class="loader-overlay" *ngIf="loading">
+      <mat-progress-spinner mode="indeterminate" diameter="48"></mat-progress-spinner>
+      <p>Fetching users from API… (simulated 2s delay)</p>
+    </div>
+
+    <!-- Error -->
+    <div class="error-state" *ngIf="error && !loading">
+      <mat-icon>error_outline</mat-icon>
+      <p>Failed to load users. Check your connection.</p>
+      <button mat-raised-button color="primary" (click)="loadUsers()">Retry</button>
+    </div>
+
+    <ng-container *ngIf="!loading && !error">
+      <div class="table-toolbar">
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Search users...</mat-label>
+          <input matInput (keyup)="applyFilter($event)" placeholder="Name, email or city" />
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+      </div>
+
+      <div class="table-container">
+        <table mat-table [dataSource]="dataSource" matSort>
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+            <td mat-cell *matCellDef="let u">{{ u.id }}</td>
+          </ng-container>
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+            <td mat-cell *matCellDef="let u">{{ u.name }}</td>
+          </ng-container>
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
+            <td mat-cell *matCellDef="let u" class="email-cell">{{ u.email }}</td>
+          </ng-container>
+          <ng-container matColumnDef="city">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>City</th>
+            <td mat-cell *matCellDef="let u">{{ u.city }}</td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+          <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell no-data" colspan="4">No users match "{{ dataSource.filter }}"</td>
+          </tr>
+        </table>
+      </div>
+      <mat-paginator [pageSizeOptions]="[5, 10, 25]" showFirstLastButtons></mat-paginator>
+    </ng-container>
+  </mat-card>
+</div>

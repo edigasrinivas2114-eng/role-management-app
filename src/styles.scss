@@ -1,0 +1,24 @@
+@import '@angular/material/prebuilt-themes/purple-green.css';
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #0f1117;
+  color: #e8ecf4;
+  min-height: 100vh;
+}
+
+.snack-error .mdc-snackbar__surface {
+  background: #2e0d0d !important;
+  color: #f06060 !important;
+}
+
+.mat-mdc-dialog-container .mdc-dialog__surface {
+  background: #161b27 !important;
+  border: 1px solid #2a3348;
+  border-radius: 14px !important;
+}
+
+.mat-mdc-dialog-title { color: #e8ecf4 !important; }
+.mat-mdc-dialog-content { color: #e8ecf4 !important; }
